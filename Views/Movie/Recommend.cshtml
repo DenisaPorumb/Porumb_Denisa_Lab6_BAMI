@@ -1,0 +1,40 @@
+﻿@model Porumb_Denisa_Lab6.Models.MovieRatingData
+
+<h2>Recomandare filme</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Recommend" method="post">
+            <div class="form-group mb-3">
+                <label class="control-label">userId:</label>
+                <input name="userId" class="form-control" type="number" step="1" required />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">movieId:</label>
+                <input name="movieId" class="form-control" type="number" step="1" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Score</button>
+        </form>
+    </div>
+</div>
+
+<hr />
+
+@if (ViewBag.Score != null)
+{
+    <h3>Utilizatorul este @ViewBag.UserId si filmul este @ViewBag.MovieId:</h3>
+    <p>Scor prezis: <strong>@ViewBag.Score.ToString("F2")</strong></p>
+
+    @if (ViewBag.Score > 3.5)
+    {
+        <div class="alert alert-success">
+            <strong>Recomandare:</strong>film pe placul tau (Scor peste 3.5)
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <strong>Sfat:</strong>filmul nu e pe placul tau (Scor mai mic de 3.5)
+        </div>
+    }
+}
